@@ -17,6 +17,9 @@ updates:
       # ts-loader 10 requires TypeScript >= 7
       - dependency-name: "ts-loader"
         update-types: ["version-update:semver-major"]
+      # Sass 2 removed global color functions (red(), etc.) that Bootstrap 5 still uses
+      - dependency-name: "sass-embedded"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
