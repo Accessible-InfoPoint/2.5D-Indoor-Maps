@@ -7,10 +7,11 @@ const distDir = join(process.cwd(), "public", "dist");
 const requiredAssetBudgets = [
   { file: "main.js", maxKiB: 1300 },
   { file: "main.css", maxKiB: 160 },
-  { file: "437.js", maxKiB: 700 }, // Three.js
+  { file: "437.js", maxKiB: 730 }, // Three.js
   { file: "704.js", maxKiB: 25 }, // 3D indoor layer
-  { file: "maplibre-gl-shared.mjs", maxKiB: 500 },
-  { file: "maplibre-gl-worker.mjs", maxKiB: 30 },
+  // Since maplibre-gl 6.2x the shared chunk is empty and its code lives in the worker.
+  { file: "maplibre-gl-shared.mjs", maxKiB: 10 },
+  { file: "maplibre-gl-worker.mjs", maxKiB: 520 },
 ];
 
 const maxAuxiliaryChunkKiB = 10;

@@ -22,7 +22,7 @@ export async function transformToGeoJsonAndSaveFile(
 
   try {
     const osmData = JSON.parse(responseText);
-    const { default: osm2geojson } = await import("osm2geojson-ultra");
+    const { osm2geojson } = await import("osm2geojson-ultra");
     const geoJson = osm2geojson(osmData);
 
     if (geoJson?.type !== "FeatureCollection") {

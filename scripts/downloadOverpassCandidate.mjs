@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import osm2geojson from "osm2geojson-ultra";
+import { osm2geojson } from "osm2geojson-ultra";
 
 const OVERPASS_API_URL = "https://z.overpass-api.de/api/interpreter?data=";
 const DEFAULT_RATE_LIMIT_DELAY_MS = 10_000;
