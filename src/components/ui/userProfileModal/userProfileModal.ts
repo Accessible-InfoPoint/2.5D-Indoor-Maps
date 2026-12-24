@@ -117,9 +117,15 @@ function renderLanguages(onSettingsChanged: SettingsChangeHandler): void {
     const li = document.createElement("li");
     const button = document.createElement("button");
     button.className = "square";
-    button.ariaLabel = v.name;
     button.title = v.name;
-    button.innerText = v.display;
+    // Accessible name must contain the visible text (WCAG 2.5.3 Label in Name),
+    // so keep "EN"/"DE" visible and append the full name for screen readers.
+    button.textContent = v.display;
+    const fullName = document.createElement("span");
+    fullName.className = "visually-hidden";
+    fullName.lang = v.acronym;
+    fullName.textContent = ` ${v.name}`;
+    button.appendChild(fullName);
     button.onclick = () => setLanguage(k, onSettingsChanged);
 
     if (LanguageService.getCurrentLanguage() === k) {
