@@ -89,7 +89,11 @@ const config = {
   // ],
 
   // A map from regular expressions to module names or to arrays of module names that allow to stub out resources with a single module
-  // moduleNameMapper: {},
+  // three is ESM-only since r186 (its CJS entry only re-exports via require(esm),
+  // which Jest cannot load), so point at the ES module and transpile it below.
+  moduleNameMapper: {
+    "^three$": "<rootDir>/node_modules/three/build/three.module.js",
+  },
 
   // An array of regexp pattern strings, matched against all module paths before considered 'visible' to the module loader
   // modulePathIgnorePatterns: [],
@@ -176,13 +180,14 @@ const config = {
   // A map from regular expressions to paths to transformers
   transform: {
     "^.+\\.tsx?$": ["ts-jest", { tsconfig: "tsconfig.test.json" }],
+    "node_modules[\\\\/]three[\\\\/].+\\.js$": [
+      "ts-jest",
+      { tsconfig: { allowJs: true, module: "CommonJS" }, diagnostics: false },
+    ],
   },
 
   // An array of regexp pattern strings that are matched against all source file paths, matched files will skip transformation
-  // transformIgnorePatterns: [
-  //   "\\\\node_modules\\\\",
-  //   "\\.pnp\\.[^\\\\]+$"
-  // ],
+  transformIgnorePatterns: ["[\\\\/]node_modules[\\\\/](?!three[\\\\/])"],
 
   // An array of regexp pattern strings that are matched against all modules before the module loader will automatically return a mock for them
   // unmockedModulePathPatterns: undefined,
