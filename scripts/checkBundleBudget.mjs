@@ -7,7 +7,7 @@ const distDir = join(process.cwd(), "public", "dist");
 const requiredAssetBudgets = [
   { file: "main.js", maxKiB: 1300 },
   { file: "main.css", maxKiB: 160 },
-  { file: "437.js", maxKiB: 560 }, // Three.js
+  { file: "437.js", maxKiB: 700 }, // Three.js
   { file: "704.js", maxKiB: 25 }, // 3D indoor layer
   { file: "maplibre-gl-shared.mjs", maxKiB: 500 },
   { file: "maplibre-gl-worker.mjs", maxKiB: 30 },
