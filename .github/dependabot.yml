@@ -11,7 +11,11 @@ updates:
       development-dependencies:
         dependency-type: "development"
     ignore:
+      # Held at TS 6 until typescript-eslint and ts-jest support TS 7
       - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # ts-loader 10 requires TypeScript >= 7
+      - dependency-name: "ts-loader"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
